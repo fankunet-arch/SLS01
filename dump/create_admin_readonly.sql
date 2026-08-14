@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 创建只读账号 admin
 --   用户名: admin
---   密码:   admin123
+--   密码:   MXv4SMUhUUbx7vKWkuDrh7AX7bZ6   （28 位随机强口令，大小写字母+数字）
 --   权限:   只读（仅 SELECT），默认授到业务库 coolroid
 -- ----------------------------------------------------------------------------
 -- 说明：
@@ -18,7 +18,7 @@
 DROP USER IF EXISTS 'admin'@'%';
 
 -- 创建账号并设置密码
-CREATE USER 'admin'@'%' IDENTIFIED BY 'admin123';
+CREATE USER 'admin'@'%' IDENTIFIED BY 'MXv4SMUhUUbx7vKWkuDrh7AX7bZ6';
 
 -- ---- 库级只读：仅可读 coolroid 库中的所有表（默认启用）--------------------
 GRANT SELECT ON `coolroid`.* TO 'admin'@'%';
@@ -35,12 +35,12 @@ SHOW GRANTS FOR 'admin'@'%';
 -- 旧版 MySQL 写法（5.5 / 5.6，不支持 IF NOT EXISTS 和 CREATE USER ... BY）
 --   如目标是老版本，改用下面这段：
 --
---   GRANT SELECT ON `coolroid`.* TO 'admin'@'%' IDENTIFIED BY 'admin123';
+--   GRANT SELECT ON `coolroid`.* TO 'admin'@'%' IDENTIFIED BY 'MXv4SMUhUUbx7vKWkuDrh7AX7bZ6';
 --   FLUSH PRIVILEGES;
 --
--- 或按密码哈希直接指定（admin123 的 mysql_native_password 哈希）：
+-- 或按密码哈希直接指定（上面这个强口令的 mysql_native_password 哈希）：
 --
 --   GRANT SELECT ON `coolroid`.* TO 'admin'@'%'
---     IDENTIFIED BY PASSWORD '*01A6717B58FF5C7EAFFF6CB7C96F7428EA65FE4C';
+--     IDENTIFIED BY PASSWORD '*E5AB2FCEF82CF4CE72C3580AA77E726AE5F17B08';
 --   FLUSH PRIVILEGES;
 -- ============================================================================
